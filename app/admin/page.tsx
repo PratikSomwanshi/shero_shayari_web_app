@@ -1,6 +1,6 @@
 import prisma from '@/lib/prisma';
 import AddShayariForm from './components/AddShayariForm';
-import DeleteButton from './components/DeleteButton';
+import ShayariListItem from './components/ShayariListItem';
 
 export const revalidate = 0;
 
@@ -26,22 +26,7 @@ export default async function AdminPage() {
               <div className="p-8 text-center text-gray-500">No shayaris found. Add one to get started!</div>
             ) : (
               shayaris.map((shayari) => (
-                <div key={shayari.id} className="p-6 hover:bg-gray-50 transition-colors flex gap-4 items-start justify-between">
-                  <div className="flex-1 space-y-2">
-                    <p className="text-gray-900 font-medium whitespace-pre-wrap leading-relaxed">
-                      {shayari.content}
-                    </p>
-                    {shayari.translation && (
-                      <p className="text-gray-600 text-sm italic">"{shayari.translation}"</p>
-                    )}
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                      — {shayari.author}
-                    </p>
-                  </div>
-                  <div>
-                    <DeleteButton id={shayari.id} />
-                  </div>
-                </div>
+                <ShayariListItem key={shayari.id} shayari={shayari} />
               ))
             )}
           </div>

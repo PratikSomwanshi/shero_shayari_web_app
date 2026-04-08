@@ -39,7 +39,7 @@ export default function ShayariCard({ shayari, onNext, onPrev, fontIndex }: Prop
   const selectedFont = fonts[fontIndex % fonts.length];
 
   return (
-    <div className="relative flex items-center justify-center w-full max-w-4xl px-4 sm:px-12 h-full min-h-[50vh]">
+    <div className="relative flex items-center justify-center w-full max-w-[95vw] xl:max-w-7xl px-4 sm:px-12 h-full min-h-[50vh] mx-auto">
       <button 
         onClick={onPrev}
         className="absolute left-0 sm:-left-8 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-all z-10"
@@ -53,9 +53,9 @@ export default function ShayariCard({ shayari, onNext, onPrev, fontIndex }: Prop
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -50 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="w-full bg-black/30 backdrop-blur-xl border border-white/20 p-8 sm:p-12 rounded-3xl shadow-2xl text-center flex flex-col items-center justify-center"
+        className="w-fit max-w-full bg-black/30 backdrop-blur-xl border border-white/20 p-6 sm:p-12 md:px-16 rounded-3xl shadow-2xl text-center flex flex-col items-center justify-center overflow-x-auto"
       >
-        <p className={clsx("text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-8 leading-relaxed drop-shadow-lg", selectedFont)}>
+        <p className={clsx("text-[clamp(1.25rem,3.5vw,3.5rem)] font-bold text-white mb-8 leading-relaxed drop-shadow-lg whitespace-nowrap", selectedFont)}>
           {shayari.content.split('\n').map((line, i) => (
             <span key={i} className="block mb-2">{line}</span>
           ))}
