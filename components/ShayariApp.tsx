@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import ShayariCard from './ShayariCard';
 import BackgroundWrapper from './BackgroundWrapper';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Lock } from 'lucide-react';
+import Link from 'next/link';
 
 type Shayari = {
   id: string;
@@ -64,9 +65,18 @@ export default function ShayariApp({ initialShayaris }: { initialShayaris: Shaya
 
   return (
     <BackgroundWrapper bgIndex={bgIndex}>
-      <div className="absolute top-4 right-4 text-white/50 text-sm tracking-widest uppercase">
+      <Link 
+        href="/admin" 
+        className="absolute top-4 left-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/50 hover:text-white backdrop-blur-md transition-all z-20"
+        title="Admin Panel"
+      >
+        <Lock size={20} />
+      </Link>
+      
+      <div className="absolute top-4 right-4 text-white/50 text-sm tracking-widest uppercase z-20">
         {currentIndex + 1} / {shayaris.length}
       </div>
+      
       <ShayariCard 
         shayari={shayaris[currentIndex]} 
         onNext={handleNext} 

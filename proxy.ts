@@ -2,28 +2,15 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function proxy(req: NextRequest) {
-  const basicAuth = req.headers.get('authorization');
   const url = req.nextUrl;
 
   if (url.pathname.startsWith('/admin')) {
-    if (basicAuth) {
-      const authValue = basicAuth.split(' ')[1];
-      const [user, pwd] = atob(authValue).split(':');
+    const session = req.cookies.get('shayari_admin_session');
 
-      // Simple hardcoded credentials for prototype
-      if (user === 'admin' && pwd === 'admin123') {
-        return NextResponse.next();
-      }
+    if (!session || session.value !== 'authenticated') {
+      url.pathname = '/login';
+      return NextResponse.redirect(url);
     }
-    
-    url.pathname = '/api/auth';
-
-    return new NextResponse('Auth required', {
-      status: 401,
-      headers: {
-        'WWW-Authenticate': 'Basic realm="Secure Area"',
-      },
-    });
   }
 
   return NextResponse.next();
