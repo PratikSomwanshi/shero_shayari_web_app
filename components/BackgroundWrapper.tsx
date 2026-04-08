@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Particles from './Particles';
 
 // Replace these with actual image URLs or local public images
 const BACKGROUNDS = [
@@ -29,7 +30,10 @@ export default function BackgroundWrapper({ children, bgIndex }: { children: Rea
       </AnimatePresence>
       
       {/* Dark gradient overlay for text readability */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80" />
+
+      {/* Floating interactive particles */}
+      <Particles />
 
       <main className="relative z-10 flex-grow flex items-center justify-center">
         {children}
