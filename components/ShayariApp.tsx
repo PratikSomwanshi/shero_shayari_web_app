@@ -47,6 +47,17 @@ export default function ShayariApp({ initialShayaris }: { initialShayaris: Shaya
     setFontIndex((prev) => Math.max(0, prev - 1));
   };
 
+  const handleRandom = () => {
+    if (shayaris.length <= 1) return;
+    let newIndex;
+    do {
+      newIndex = Math.floor(Math.random() * shayaris.length);
+    } while (newIndex === currentIndex);
+    setCurrentIndex(newIndex);
+    setBgIndex((prev) => prev + Math.floor(Math.random() * 3) + 1);
+    setFontIndex((prev) => prev + Math.floor(Math.random() * 3) + 1);
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black">
@@ -81,6 +92,7 @@ export default function ShayariApp({ initialShayaris }: { initialShayaris: Shaya
         shayari={shayaris[currentIndex]} 
         onNext={handleNext} 
         onPrev={handlePrev}
+        onRandom={handleRandom}
         fontIndex={fontIndex}
       />
     </BackgroundWrapper>
